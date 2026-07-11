@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConocePE | Turismo en el Perú</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header id="encabezado">
+
+        <div class="logo">
+            <img src="Imgenes/Logo_final.png" alt="Logo ConocePE">
+        </div>
+
+        <nav id="menu">
+
+            <ul>
+                <li><a href="#inicio" onclick="mostrarInicio()">Inicio</a></li>
+                <li><a href="#destinos" onclick="mostrarInicio()">Destinos</a></li>
+                <li><a href="#galeria" onclick="mostrarInicio()">Galería</a></li>
+                <li><a href="#contacto" onclick="mostrarInicio()">Contacto</a></li>
+            </ul>
+
+        </nav>
+
+        <div class="redes">
+
+            <a href="https://www.facebook.com/" target="_blank">
+                <img src="Imgenes/Logo_facebook.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/" target="_blank">
+                <img src="Imgenes/Logo_imstagram.png" alt="Instagram">
+            </a>
+            <a href="https://www.youtube.com/" target="_blank">
+                <img src="Imgenes/Logo_youtube.png" alt="YouTube">
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ===================== VISTA: PÁGINA PRINCIPAL ===================== -->
+    <div id="vista-inicio">
+
+        <section id="inicio" class="banner">
+
+            <div class="texto-banner">
+
+                <h2>Descubre la belleza del Perú</h2>
+                <p>
+                    Conoce los estinos turísticos más visitados del Perú y vive experiencias inolvidables.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="introduccion">
+
+            <h2>¿Por qué visitar el Perú?</h2>
+            <p>
+                El Perú es un país lleno de historia, cultura y paisajes impresionantes. Desde la costa hasta la selva,
+                ofrece experiencias únicas para cada viajero. Además, su reconocida gastronomía y la calidez de su gente
+                convierten cada visita en una aventura inolvidable.
+            </p>
+
+        </section>
+
+        <section id="destinos" class="ciudades">
+
+            <h2>Ciudades recomendadas</h2>
+
+            <div class="contenedor">
+                <div class="tarjeta">
+
+                    <img src="Imgenes/Arequipa.webp" alt="Arequipa">
+
+                    <h3>Arequipa</h3>
+                    <p>
+                        Conocida como la Ciudad Blanca, destaca por su arquitectura colonial, el imponente volcán Misti y
+                        su deliciosa gastronomía.
+                    </p>
+                   <a href="#detalle" onclick="mostrarDetalle('arequipa')">Ver más</a>
+                </div>
+
+                <div class="tarjeta">
+
+                    <img src="Imgenes/Cuzco.jpg" alt="Cusco">
+
+                    <h3>Cusco</h3>
+
+                    <p>
+
+                        Antigua capital del Imperio Inca y puerta de ingreso a Machu Picchu, una de las siete maravillas
+                        del mundo.
+
+                    </p>
+
+                   <a href="#detalle" onclick="mostrarDetalle('cusco')">Ver más</a>
+
+                </div>
+
+                <div class="tarjeta">
+
+                    <img src="Imgenes/Tingo_Maria.jpg" alt="Tingo María">
+                    <h3>Tingo María</h3>
+                    <p>
+                        Rodeada de exuberante naturaleza, cuevas y cataratas, Tingo María es ideal para los amantes del
+                        ecoturismo.
+                    </p>
+                    <a href="#detalle" onclick="mostrarDetalle('tingomaria')">Ver más</a>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section id="galeria" class="galeria">
+
+            <h2>Galería</h2>
+
+            <div class="imagenes">
+                <img src="Imgenes/Lima_panorama.webp" alt="Lima">
+                <img src="Imgenes/Arequipa.webp" alt="Arequipa">
+                <img src="Imgenes/Cuzco.jpg" alt="Cusco">
+                <img src="Imgenes/Tingo_Maria.jpg" alt="Tingo María">
+            </div>
+
+        </section>
+
+        <section class="contacto">
+            <h2>Contáctanos</h2>
+            <p>Lima - Perú</p>
+            <p>contacto@conocepe.com</p>
+            <p>+51 999 999 999</p>
+        </section>
+
+    </div>
+
+    <!-- ===================== VISTA: DETALLE DE DESTINO ===================== -->
+    <div id="vista-detalle" style="display:none;">
+
+        <section class="banner-detalle" id="banner-detalle">
+            <div class="texto-banner">
+                <h2 id="destino-nombre">Destino</h2>
+                <p id="destino-frase"></p>
+            </div>
+        </section>
+
+        <a href="#destinos" class="volver" onclick="mostrarInicio()">← Volver a Destinos</a>
+
+        <section class="detalle-contenido">
+
+            <div class="detalle-info">
+                <h2>Sobre este destino</h2>
+                <p id="destino-descripcion"></p>
+
+                <h3>Lo más destacado</h3>
+                <ul id="destino-destacados"></ul>
+            </div>
+
+            <div class="detalle-datos">
+                <h3>Datos útiles</h3>
+                <ul id="destino-datos"></ul>
+            </div>
+
+        </section>
+
+        <section class="detalle-galeria">
+            <h2>Galería</h2>
+            <div class="imagenes" id="destino-galeria"></div>
+        </section>
+
+    </div>
+
+    <footer id="contacto">
+        <p>
+            2026 <strong>ConocePE</strong> | Proyecto Final de HTML y CSS
+        </p>
+    </footer>
+
+    <script>
+        const destinos = {
+            arequipa: {
+                nombre: "Arequipa",
+                frase: "La Ciudad Blanca",
+                imagenPortada: "Imgenes/Arequipa.webp",
+                descripcion: "Arequipa es reconocida como la Ciudad Blanca gracias a sus construcciones hechas en sillar, una piedra volcánica blanca característica de la zona. Su centro histórico, declarado Patrimonio de la Humanidad por la UNESCO, combina arquitectura colonial con un intenso movimiento cultural. Está rodeada por tres volcanes: el Misti, el Chachani y el Pichu Pichu, que le dan un paisaje único. Además, es cuna de una de las gastronomías más queridas del país.",
+                destacados: [
+                    "Monasterio de Santa Catalina",
+                    "Cañón del Colca, uno de los más profundos del mundo",
+                    "Volcán Misti como telón de fondo de la ciudad",
+                    "Plaza de Armas y su catedral de sillar blanco",
+                    "Gastronomía típica: rocoto relleno, chupe de camarones"
+                ],
+                datos: [
+                    "Región: Arequipa, sur del Perú",
+                    "Clima: templado y seco todo el año",
+                    "Mejor época para visitar: abril a diciembre",
+                    "Altitud: 2,335 m.s.n.m.",
+                    "Precio aproximado del tour: S/ 180"
+                ],
+                galeria: [
+                    { src: "Imgenes/Arequipa.webp", nombre: "Plaza de Armas de Arequipa" },
+                    { src: "Imgenes/Catedral_arequipa.png", nombre: "Catedral de Arequipa" },
+                    { src: "Imgenes/Canon_del_colca.png", nombre: "Cañón del Colca" },
+                    { src: "Imgenes/Misti.png", nombre: "Volcán Misti" },
+                    { src: "Imgenes/Santuario.png", nombre: "Santuario" },
+                    { src: "Imgenes/Rocoto_relleno.png", nombre: "Rocoto relleno" }
+                ]
+            },
+            cusco: {
+                nombre: "Cusco",
+                frase: "Capital Histórica del Perú",
+                imagenPortada: "Imgenes/Cuzco.jpg",
+                descripcion: "Cusco fue la capital del Imperio Inca y hoy es la puerta de ingreso a Machu Picchu, una de las siete maravillas del mundo moderno. La ciudad conserva calles y muros incas sobre los que se construyeron edificaciones coloniales, creando un paisaje urbano único en el mundo. Su Plaza de Armas, sus templos y sus alrededores llenos de sitios arqueológicos la convierten en uno de los destinos más visitados de Sudamérica.",
+                destacados: [
+                    "Machu Picchu, maravilla del mundo",
+                    "Valle Sagrado de los Incas",
+                    "Sacsayhuamán y otros sitios arqueológicos",
+                    "Plaza de Armas y arquitectura colonial sobre bases incas",
+                    "Camino Inca para los amantes del trekking"
+                ],
+                datos: [
+                    "Región: Cusco, sierra sur del Perú",
+                    "Clima: frío y seco en las noches, templado de día",
+                    "Mejor época para visitar: mayo a septiembre",
+                    "Altitud: 3,399 m.s.n.m.",
+                    "Precio aproximado del tour: S/ 350"
+                ],
+                galeria: [
+                    { src: "Imgenes/Cuzco.jpg", nombre: "Plaza de Armas del Cusco" },
+                    { src: "Imgenes/Plaza_de_Armas.png", nombre: "Plaza de Armas" },
+                    { src: "Imgenes/Sacsayhuaman.png", nombre: "Sacsayhuamán" },
+                    { src: "Imgenes/Valle_Sagrado_Incas.png", nombre: "Valle Sagrado de los Incas" },
+                    { src: "Imgenes/Camino_Inca.png", nombre: "Camino Inca" },
+                    { src: "Imgenes/Machu_Picchu.png", nombre: "Machu Picchu" }
+                ]
+            },
+            tingomaria: {
+                nombre: "Tingo María",
+                frase: "La Bella Durmiente de la Selva",
+                imagenPortada: "Imgenes/Tingo_Maria.jpg",
+                descripcion: "Tingo María es una ciudad rodeada de exuberante naturaleza amazónica, ideal para quienes buscan ecoturismo y aventura. Su principal atractivo es el Parque Nacional Tingo María, hogar de la famosa Cueva de las Lechuzas, cataratas escondidas y una biodiversidad impresionante. El cerro que rodea la ciudad tiene la silueta de una mujer recostada, por lo que se le conoce como 'La Bella Durmiente'.",
+                destacados: [
+                    "Cueva de las Lechuzas, hogar de aves guácharo",
+                    "Cerro La Bella Durmiente",
+                    "Cataratas y ríos para actividades de aventura",
+                    "Biodiversidad amazónica única",
+                    "Gastronomía selvática con productos locales"
+                ],
+                datos: [
+                    "Región: Huánuco, selva central del Perú",
+                    "Clima: cálido y húmedo todo el año",
+                    "Mejor época para visitar: mayo a septiembre (menos lluvia)",
+                    "Altitud: 660 m.s.n.m.",
+                    "Precio aproximado del tour: S/ 120"
+                ],
+                galeria: [
+                    { src: "Imgenes/Tingo_Maria.jpg", nombre: "Tingo María" },
+                    { src: "Imgenes/Cueva_Lechuzas.png", nombre: "Cueva de las Lechuzas" },
+                    { src: "Imgenes/Cerro_Bella_Durmiente.png", nombre: "Cerro La Bella Durmiente" },
+                    { src: "Imgenes/Catarata.png", nombre: "Catarata" },
+                    { src: "Imgenes/Biodiversidad_amazonica.png", nombre: "Biodiversidad amazónica única" },
+                    { src: "Imgenes/Comida_Selvatica.png", nombre: "Comida selvática" }
+                ]
+            }
+        };
+
+        const vistaInicio = document.getElementById("vista-inicio");
+        const vistaDetalle = document.getElementById("vista-detalle");
+
+        function mostrarDetalle(ciudad){
+            const datos = destinos[ciudad];
+            if(!datos) return;
+
+            document.getElementById("destino-nombre").textContent = datos.nombre;
+            document.getElementById("destino-frase").textContent = datos.frase;
+            document.getElementById("destino-descripcion").textContent = datos.descripcion;
+            document.getElementById("banner-detalle").style.backgroundImage =
+                `linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), url('${datos.imagenPortada}')`;
+
+            const listaDestacados = document.getElementById("destino-destacados");
+            listaDestacados.innerHTML = "";
+            datos.destacados.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                listaDestacados.appendChild(li);
+            });
+
+            const listaDatos = document.getElementById("destino-datos");
+            listaDatos.innerHTML = "";
+            datos.datos.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                listaDatos.appendChild(li);
+            });
+
+            const galeria = document.getElementById("destino-galeria");
+            galeria.innerHTML = "";
+            datos.galeria.forEach(item => {
+                const figura = document.createElement("figure");
+                const img = document.createElement("img");
+                img.src = item.src;
+                img.alt = item.nombre;
+                const caption = document.createElement("figcaption");
+                caption.textContent = item.nombre;
+                figura.appendChild(img);
+                figura.appendChild(caption);
+                galeria.appendChild(figura);
+            });
+
+            vistaInicio.style.display = "none";
+            vistaDetalle.style.display = "block";
+            window.scrollTo(0, 0);
+        }
+
+        function mostrarInicio(){
+            vistaDetalle.style.display = "none";
+            vistaInicio.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
